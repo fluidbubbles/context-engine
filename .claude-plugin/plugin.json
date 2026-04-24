@@ -1,9 +1,20 @@
 {
   "name": "context-engine",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Generate and self-maintain per-module compass files (nested CLAUDE.md) across a repo via a subagent swarm. Inspired by Meta's tribal-knowledge pre-compute engine.",
   "author": {"name": "context-engine contributors"},
+  "homepage": "https://github.com/fluidbubbles/context-engine",
+  "repository": "https://github.com/fluidbubbles/context-engine",
   "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "context",
+    "documentation",
+    "subagents",
+    "codebase-knowledge",
+    "claude-md"
+  ],
   "hooks": {
     "PostToolUse": [
       {
