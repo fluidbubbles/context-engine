@@ -1,0 +1,7 @@
+{
+  "max_parallel": 8,
+  "min_files_per_module": 3,
+  "critic_rounds": 3,
+  "min_score": 4.0,
+  "ignore_globs": ["node_modules/**", ".venv/**", "dist/**", "build/**", "*.lock", ".git/**"]
+}

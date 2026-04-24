@@ -1,0 +1,16 @@
+{
+  "_comment": "Merge 'hooks' into ~/.claude/settings.json. Replace <PLUGIN_ROOT> with the absolute path to the plugin dir. Hook input is JSON on stdin.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"<PLUGIN_ROOT>/hooks/post-edit-mark-stale.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

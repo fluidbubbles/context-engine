@@ -1,0 +1,7 @@
+{
+  "name": "context-engine",
+  "version": "0.1.0",
+  "description": "Generate and self-maintain per-module compass files (nested CLAUDE.md) across a repo via a subagent swarm. Inspired by Meta's tribal-knowledge pre-compute engine.",
+  "author": {"name": "context-engine contributors"},
+  "license": "MIT"
+}
