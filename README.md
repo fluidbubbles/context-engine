@@ -11,6 +11,24 @@ preserved byte-for-byte.
 
 Inspired by Meta's tribal-knowledge pre-compute engine.
 
+## Install (one line)
+
+```bash
+claude plugin marketplace add fluidbubbles/context-engine && claude plugin install context-engine@context-engine
+```
+
+That's it. Commands (`/context:build`, `/context:refresh`, `/context:validate`,
+`/context:debug`) become available and the edit-aware staleness hook auto-registers.
+
+First run:
+
+```
+/context:build .
+```
+
+Manual install instructions (git clone / per-repo / hook wiring without the
+marketplace) are in [`INSTALL.md`](./INSTALL.md).
+
 ## Why
 
 Large repos starve Claude of context. Grepping is slow, `CLAUDE.md` at the root
@@ -40,22 +58,7 @@ explore  →  analyze  →  write  →  critique ⟳ fix  (×3)  →  merge
   preservation of human-authored prose.
 - Incremental refresh is driven by `.context-engine/staleness.json`, populated
   by a `PostToolUse` hook that runs after every `Edit`/`Write`/`NotebookEdit`.
-
-## Install
-
-Quick install (user-global):
-
-```bash
-git clone https://github.com/fluidbubbles/context-engine.git ~/.claude/plugins/context-engine
-mkdir -p ~/.claude/commands
-cp ~/.claude/plugins/context-engine/commands/*.md ~/.claude/commands/
-```
-
-Then enable the staleness hook by merging the snippet at
-`hooks/settings-snippet.json` into your `~/.claude/settings.json`.
-
-Per-repo install, staleness hook wiring, scheduled refresh, and first-run
-walkthrough are in [`INSTALL.md`](./INSTALL.md).
+  The hook no-ops in repos that haven't run `/context:build` yet.
 
 ## Requirements
 
@@ -64,13 +67,7 @@ walkthrough are in [`INSTALL.md`](./INSTALL.md).
 - `flock` — `brew install util-linux` on macOS; built-in on Linux
 - `claude` CLI on `PATH`
 
-## First run
-
-```
-/context:build .
-```
-
-Outputs:
+## Output
 
 ```bash
 ls .context-engine/runs/               # per-run artefacts

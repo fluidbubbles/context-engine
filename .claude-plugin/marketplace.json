@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "context-engine",
+  "description": "Claude Code plugin that generates and self-maintains per-module compass files (nested CLAUDE.md) across any repo via a subagent swarm.",
+  "owner": {
+    "name": "fluidbubbles",
+    "url": "https://github.com/fluidbubbles"
+  },
+  "plugins": [
+    {
+      "name": "context-engine",
+      "description": "Generate and self-maintain per-module compass files (nested CLAUDE.md) via a 5-stage subagent pipeline.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

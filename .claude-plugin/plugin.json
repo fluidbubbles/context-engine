@@ -1,7 +1,21 @@
 {
   "name": "context-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate and self-maintain per-module compass files (nested CLAUDE.md) across a repo via a subagent swarm. Inspired by Meta's tribal-knowledge pre-compute engine.",
   "author": {"name": "context-engine contributors"},
-  "license": "MIT"
+  "license": "MIT",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/post-edit-mark-stale.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
 }

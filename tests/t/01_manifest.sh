@@ -1,8 +1,8 @@
-begin_test "plugin.json exists and parses"
-assert_file_exists "plugin.json" && assert_json_parses "plugin.json" && pass_test
+begin_test ".claude-plugin/plugin.json exists and parses"
+assert_file_exists ".claude-plugin/plugin.json" && assert_json_parses ".claude-plugin/plugin.json" && pass_test
 
-begin_test "plugin.json has name=context-engine"
-name=$(jq -r .name plugin.json 2>/dev/null || echo "")
+begin_test ".claude-plugin/plugin.json has name=context-engine"
+name=$(jq -r .name .claude-plugin/plugin.json 2>/dev/null || echo "")
 assert_equal "$name" "context-engine" && pass_test
 
 begin_test "config.default.json exists and parses"
